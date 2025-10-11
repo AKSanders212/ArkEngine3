@@ -32,12 +32,15 @@ class UI:
         self.tabbed_container = None
         self.tab_count = 0
         self.add_tab_button = None
+        self.menubar = None
 
     def create_main_screen(self):
+        """Creates the main screen"""
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         return self.screen
 
     def create_window(self, rect, title, manager, id):
+        """Creates a new window that contains a rect, title, manager and id"""
         self.window = pygame_gui.elements.UIWindow(
             rect=rect,
             manager=manager,
@@ -90,6 +93,7 @@ class UI:
         # )
 
     def create_button(self, rect, text):
+        """Creates a new UI Button"""
         self.button = pygame_gui.elements.UIButton(
             relative_rect=rect,
             text=text,
@@ -98,6 +102,7 @@ class UI:
         return self.button
 
     def create_label(self, rect, text):
+        """Creates a new label"""
         self.label = pygame_gui.elements.UILabel(
             relative_rect=rect,
             text=text,
@@ -106,6 +111,7 @@ class UI:
         return self.label
 
     def create_menu(self, rect, options, default_option):
+        """Creates a drop down menu"""
         self.menu = pygame_gui.elements.UIDropDownMenu(
             options_list=options,
             starting_option=default_option,
@@ -115,6 +121,7 @@ class UI:
         return self.menu
 
     def create_horizontalslider(self, rect, start_val, min_val, max_val):
+        """Creates a horizontal slider"""
         self.horizontalslider = pygame_gui.elements.UIHorizontalSlider(
             relative_rect=rect,
             start_value=start_val,
@@ -123,14 +130,27 @@ class UI:
         )
         return self.horizontalslider
 
+    def create_menubar(self, x, y, w, h):
+        """Creates a menu bar with File -> Open -> Etc"""
+        self.menubar = pygame_gui.elements.UIDropDownMenu(options_list=["File", "Tile Editor", "Import Sprite",
+                                                                        "Import Tiles", "Save",
+                                                                        "Open", "Settings", "Close"],
+                                                          starting_option="File",
+                                                          relative_rect=pygame.Rect((x, y), (w, h)),
+                                                          manager=self.manager)
+        return self.menubar
+
 
 class Images:
     def __init__(self):
+        """Handles loading and rendering images"""
         self.container = None
         self.surface = None
 
     def load_image(self, path):
+        """Loads a new image"""
         pass
 
     def blit_image(self, image, size=None):
+        """Renders an image to the current context"""
         pass
